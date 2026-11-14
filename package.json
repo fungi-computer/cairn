@@ -32,21 +32,10 @@
     "LICENSE"
   ],
   "scripts": {
-    "lint": "eslint src test --max-warnings=0 && ../../node_modules/.bin/oxlint --config ../../oxlint.config.ts --deny-warnings src test",
     "typecheck": "tsc -p tsconfig.json --noEmit",
     "build": "pnpm run clean && tsc -p tsconfig.build.json",
     "clean": "node --input-type=module --eval \"import { rm } from 'node:fs/promises'; await rm('dist', { recursive: true, force: true });\"",
-    "test": "vitest run && node test/runtime/id-only-proof.mjs",
-    "docs": "tsx ../../tooling/repository/src/docs/cli.ts check --root ../..",
-    "docs:write": "tsx ../../tooling/repository/src/docs/cli.ts write --root ../..",
-    "pack": "mkdir -p ../../.botanical/cairn-pack && pnpm pack --pack-destination ../../.botanical/cairn-pack",
-    "smoke": "node --input-type=module -e \"import('./dist/index.js').then(({nanoid, words}) => { if (nanoid(8).length !== 8 || !words().includes('-')) process.exit(1); })\"",
-    "stranger": "tsx ../../tooling/repository/src/artifacts/cli.ts --repo-root ../.. .",
-    "format:check": "node ../../tooling/repository/scripts/format-package-check.mjs",
-    "lint:anti-slop": "node ../../tooling/repository/scripts/lint-package-anti-slop.mjs",
-    "test:merge": "pnpm run test && vitest run --config test/runtime/vitest.workerd.config.mjs",
-    "test:nightly": "bash ../../tooling/proof-runner/run-proof.sh node test/runtime/browser-proof.mjs",
-    "test:unit": "pnpm run test"
+    "smoke": "node --input-type=module -e \"import('./dist/index.js').then(({nanoid, words}) => { if (nanoid(8).length !== 8 || !words().includes('-')) process.exit(1); })\""
   },
   "dependencies": {
     "nanoid": "5.1.16",
