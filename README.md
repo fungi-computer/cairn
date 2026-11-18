@@ -1,23 +1,23 @@
 # Cairn (`@fungi.computer/cairn`)
 
-Cairn gives Fungi packages typed, opaque identifiers, temporary command and
-correlation keys, and candidate word names. Use it so you do not have to
-hand-roll your own ID format and parser. The package provides these values and
-their parsing rules. The calling domain owns persistence, uniqueness,
-authorization, and lifecycle policy.
+Cairn makes IDs for you: random, typed identifiers such as `job_...`, so you do
+not have to invent an ID format and a parser.
 
-## Install or set up
+```mermaid
+flowchart LR
+  Family[Your ID family] --> Cairn
+  Cairn -->|generate| ID[job_...]
+  ID -->|parse| Cairn
+  Cairn -->|ok or reason| Domain[Your domain owns storage and rules]
+```
+
+## Quick start
+
+Install it:
 
 ```sh
 npm install @fungi.computer/cairn
 ```
-
-The package ships ESM only (`"type": "module"`) and installs `nanoid`, Zod, and
-`uuid` as runtime dependencies. Import the root entrypoint for IDs and ephemeral
-keys together, or import `@fungi.computer/cairn/id` and
-`@fungi.computer/cairn/words` separately.
-
-## Quick start
 
 This illustrative example creates one caller-owned ID family, generates an ID,
 and checks a decoded string without changing its spelling:
@@ -38,6 +38,47 @@ if (!result.ok) throw new Error(`Invalid job ID: ${result.error.reason}`);
 
 The result is a canonical `job_` identifier. The runnable ID tests exercise
 family-scoped generation and parsing in [`src/id.test.ts`](src/id.test.ts).
+
+## Common tasks
+
+### Define an ID family
+
+`defineIdFamily` names the kinds and prefixes you want. See the Quick start.
+
+### Parse an ID safely
+
+`parse` returns `ok` or a reason and never changes the spelling. See
+[Core concepts](#core-concepts).
+
+### Make a temporary key or a word name
+
+Command keys, correlation keys and candidate names are in
+[Core concepts](#core-concepts).
+
+### Look up the API
+
+See API reference.
+
+## Reference
+
+### Overview
+
+Cairn gives Fungi packages typed, opaque identifiers, temporary command and
+correlation keys, and candidate word names. Use it so you do not have to
+hand-roll your own ID format and parser. The package provides these values and
+their parsing rules. The calling domain owns persistence, uniqueness,
+authorization, and lifecycle policy.
+
+## Install or set up
+
+```sh
+npm install @fungi.computer/cairn
+```
+
+The package ships ESM only (`"type": "module"`) and installs `nanoid`, Zod, and
+`uuid` as runtime dependencies. Import the root entrypoint for IDs and ephemeral
+keys together, or import `@fungi.computer/cairn/id` and
+`@fungi.computer/cairn/words` separately.
 
 ## Core concepts
 
