@@ -1,5 +1,13 @@
 # @fungi.computer/cairn
 
+## 0.1.2
+
+### Patch Changes
+
+- Changes since 0.1.1:
+
+  - fix(tooling): pack each package once for every stranger proof
+
 ## 0.1.1
 
 ### Patch Changes
