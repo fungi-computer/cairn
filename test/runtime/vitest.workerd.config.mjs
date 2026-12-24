@@ -1,3 +1,4 @@
+import { hangLimits } from "../../../../tooling/repository/scripts/test-limits.mjs";
 import { realpathSync, rmSync, statSync } from "node:fs";
 import { isAbsolute, relative, resolve, sep } from "node:path";
 import process from "node:process";
@@ -54,7 +55,7 @@ export default defineConfig({
     cloudflareTest({}),
   ],
   test: {
+    ...hangLimits,
     include: [resolve(runtimeRoot, "workerd-proof.mjs")],
-    testTimeout: 15_000,
   },
 });
