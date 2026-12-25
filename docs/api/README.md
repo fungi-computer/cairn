@@ -10,6 +10,7 @@
 
 | Module                            | Description                                          |
 | --------------------------------- | ---------------------------------------------------- |
+| [deadline](deadline.md)           | -                                                    |
 | [ephemeral-key](ephemeral-key.md) | -                                                    |
 | [identifier](identifier.md)       | -                                                    |
 | [index](index.md)                 | -                                                    |

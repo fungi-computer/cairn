@@ -11,9 +11,14 @@ import {
   CairnGenerationError,
   defineIdFamily,
 } from "@fungi.computer/cairn/id";
+import { answerWithin } from "@fungi.computer/cairn/deadline";
 import { words } from "@fungi.computer/cairn/words";
 
 const wordCount = 9;
+const answered = await answerWithin({ service: "Stripe", ms: 1_000 }, () =>
+  Promise.resolve("yes"),
+);
+if (answered !== "yes") throw new Error("answerWithin lost the answer");
 const identifier = nanoid(LONG);
 const rootCandidate = rootWords({ count: wordCount });
 const subpathCandidate = words({ count: wordCount });

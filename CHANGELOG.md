@@ -1,5 +1,13 @@
 # @fungi.computer/cairn
 
+## 0.1.3
+
+### Patch Changes
+
+- Changes since 0.1.2:
+
+  - fix(hub): stop waiting on a silent service and say which one
+
 ## 0.1.2
 
 ### Patch Changes

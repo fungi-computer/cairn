@@ -2,6 +2,8 @@
   "expectedTarballFiles": [
     "package/LICENSE",
     "package/README.md",
+    "package/dist/deadline.d.ts",
+    "package/dist/deadline.js",
     "package/dist/ephemeral-key.d.ts",
     "package/dist/ephemeral-key.js",
     "package/dist/identifier.d.ts",
@@ -19,6 +21,7 @@
     "package/dist/words.d.ts",
     "package/dist/words.js",
     "package/docs/api/README.md",
+    "package/docs/api/deadline.md",
     "package/docs/api/ephemeral-key.md",
     "package/docs/api/identifier.md",
     "package/docs/api/index.md",
@@ -75,7 +78,7 @@
           {
             "title": "API reference",
             "href": "/api/",
-            "description": "Every export from the root, ./id, ./words and ./team-role entrypoints."
+            "description": "Every export from the root, ./id, ./words, ./team-role and ./deadline entrypoints."
           },
           {
             "title": "Install",
